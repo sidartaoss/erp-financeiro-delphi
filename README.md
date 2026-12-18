@@ -1,0 +1,27 @@
+# ERP Financeiro em Delphi
+
+Aplicação desktop para consultar contas a pagar e a receber e registrar a baixa de títulos. Desenvolvida em Delphi 13 com VCL, FireDAC, Firebird e ACBr.
+
+## Como funciona a baixa
+
+Selecione um título na lista e clique em **Baixar Título Selecionado**. A aplicação usa a data atual, calcula juros simples de 0,33% por dia de atraso e grava a data, os juros, o valor pago e a situação do título em uma transação. Se a atualização falhar, a aplicação desfaz a transação. A interface bloqueia uma nova baixa de um título já baixado.
+
+## Como executar no Windows
+
+1. Instale o Delphi 13 com FireDAC, o servidor Firebird local e o cliente Firebird compatível com a arquitetura do executável. Disponibilize os componentes ACBrBoleto e ACBrValidador no Delphi.
+2. Crie um banco Firebird vazio em `Data/ERP_FINANCEIRO.FDB` com charset UTF8. Execute [o script inicial](Data/01_ESTRUTURA_INICIAL.sql.txt) uma única vez e confirme a transação.
+3. Para usar outro caminho, defina `ERP_FB_DATABASE` com o caminho absoluto do banco. Informe as credenciais ao abrir o aplicativo ou defina `ERP_FB_USER` e `ERP_FB_PASSWORD` no ambiente do processo antes de iniciar a IDE.
+4. Abra [ERPFinanceiro.dproj](Source/ERPFinanceiro.dproj), selecione Win32 e execute com F9. O caminho padrão pressupõe o executável em `Source/Win32/Debug` ou `Source/Win32/Release`.
+
+## Teste com os dados de exemplo
+
+Se a baixa ocorrer no dia da criação dos dados, confira estes resultados esperados.
+
+| Documento | Operação | Valor original | Juros | Total |
+|---|---|---:|---:|---:|
+| NF-1001 | Receber, 5 dias de atraso | R$ 1.500,00 | R$ 24,75 | R$ 1.524,75 |
+| FAT-502 | Pagar, a vencer | R$ 850,50 | R$ 0,00 | R$ 850,50 |
+
+## Limites da primeira versão
+
+O ACBrValidador verifica um CNPJ fixo de teste. O ACBrBoleto monta o título em memória com os dados do lançamento selecionado. A aplicação ainda não emite nem registra boletos no banco.
