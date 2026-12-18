@@ -10,7 +10,13 @@ Selecione um título na lista e clique em **Baixar Título Selecionado**. A apli
 
 1. Instale o Delphi 13 com FireDAC, o servidor Firebird local e o cliente Firebird compatível com a arquitetura do executável. Disponibilize os componentes ACBrBoleto e ACBrValidador no Delphi.
 2. Crie um banco Firebird vazio em `Data/ERP_FINANCEIRO.FDB` com charset UTF8. Execute [o script inicial](Data/01_ESTRUTURA_INICIAL.sql.txt) uma única vez e confirme a transação.
-3. Para usar outro caminho, defina `ERP_FB_DATABASE` com o caminho absoluto do banco. Informe as credenciais ao abrir o aplicativo ou defina `ERP_FB_USER` e `ERP_FB_PASSWORD` no ambiente do processo antes de iniciar a IDE.
+3. Crie `config.ini` na raiz do projeto, ao lado do README, em UTF-8. Preencha o modelo abaixo com as credenciais locais. O Git ignora arquivos INI. Mantenha o arquivo privado, pois a senha fica em texto simples. Sem as chaves de login, o programa usa `ERP_FB_USER` e `ERP_FB_PASSWORD`. A variável `ERP_FB_DATABASE` tem prioridade sobre a chave opcional `Database` (caminho absoluto).
+
+   ```ini
+   [Firebird]
+   User_Name=seu_usuario
+   Password=sua_senha
+   ```
 4. Abra [ERPFinanceiro.dproj](Source/ERPFinanceiro.dproj), selecione Win32 e execute com F9. O caminho padrão pressupõe o executável em `Source/Win32/Debug` ou `Source/Win32/Release`.
 
 ## Teste com os dados de exemplo
