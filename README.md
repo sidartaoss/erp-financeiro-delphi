@@ -4,7 +4,7 @@ Aplicação desktop para consultar contas a pagar e a receber e registrar a baix
 
 ## Como funciona a baixa
 
-Selecione um título na lista e clique em **Baixar Título Selecionado**. A aplicação usa a data atual, calcula juros simples de 0,33% por dia de atraso e grava a data, os juros, o valor pago e a situação do título em uma transação. Se a atualização falhar, a aplicação desfaz a transação. A interface bloqueia uma nova baixa de um título já baixado.
+Na janela **Gestão de Contas a Pagar e a Receber**, filtre por operação, situação ou intervalo de vencimento e clique em **Buscar**. A grade exibe documento, operação, cliente ou fornecedor, vencimento, valor e situação. Selecione um título em aberto, confira os juros e o total no rodapé, clique em **Baixar título** e confirme. A aplicação usa a data atual, calcula juros simples de 0,33% por dia de atraso e grava a data, os juros, o valor pago e a situação do título em uma transação. Se a atualização falhar, a aplicação desfaz a transação. A interface bloqueia uma nova baixa de um título já baixado.
 
 ## Como executar no Windows
 
@@ -30,4 +30,4 @@ Se a baixa ocorrer no dia da criação dos dados, confira estes resultados esper
 
 ## Limites da primeira versão
 
-O ACBrValidador verifica um CNPJ fixo de teste. O ACBrBoleto monta o título em memória com os dados do lançamento selecionado. A aplicação ainda não emite nem registra boletos no banco.
+A opção **Preparar boleto** está disponível apenas para títulos a receber em aberto. O ACBrValidador verifica um CNPJ fixo de teste. O ACBrBoleto monta o título em memória com os dados do lançamento selecionado. A aplicação ainda não emite nem registra boletos no banco.

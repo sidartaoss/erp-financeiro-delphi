@@ -4,7 +4,7 @@ uses
   System.SysUtils,
   System.IniFiles,
   Vcl.Forms,
-  uFrmPrincipal in 'uFrmPrincipal.pas' {Form1},
+  uFrmPrincipal in 'uFrmPrincipal.pas' {frmGestaoTitulos},
   uDMConexao in 'uDMConexao.pas' {DataModule2: TDataModule};
 
 {$R *.res}
@@ -42,7 +42,10 @@ begin
   Application.MainFormOnTaskbar := True;
   Application.CreateForm(TDataModule2, DataModule2);
   ConectarFirebird;
-  Application.CreateForm(TForm1, Form1);
-  Form1.qryLancamentos.Open;
-  Application.Run;
+  frmGestaoTitulos := TfrmGestaoTitulos.Create(nil);
+  try
+    frmGestaoTitulos.ShowModal;
+  finally
+    frmGestaoTitulos.Free;
+  end;
 end.

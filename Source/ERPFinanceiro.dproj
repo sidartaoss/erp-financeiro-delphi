@@ -126,7 +126,7 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="uFrmPrincipal.pas">
-            <Form>Form1</Form>
+            <Form>frmGestaoTitulos</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="uDMConexao.pas">
