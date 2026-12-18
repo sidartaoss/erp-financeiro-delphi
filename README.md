@@ -2,9 +2,47 @@
 
 Aplicação desktop para consultar contas a pagar e a receber e registrar a baixa de títulos. Desenvolvida em Delphi 13 com VCL, FireDAC, Firebird e ACBr.
 
-## Como funciona a baixa
+## Gestão de contas a pagar e a receber
 
-Na janela **Gestão de Contas a Pagar e a Receber**, filtre por operação, situação ou intervalo de vencimento e clique em **Buscar**. A grade exibe documento, operação, cliente ou fornecedor, vencimento, valor e situação. Selecione um título em aberto, confira os juros e o total no rodapé, clique em **Baixar título** e confirme. A aplicação usa a data atual, calcula juros simples de 0,33% por dia de atraso e grava a data, os juros, o valor pago e a situação do título em uma transação. Se a atualização falhar, a aplicação desfaz a transação. A interface bloqueia uma nova baixa de um título já baixado.
+### 1. Consultar os títulos
+
+Selecione uma linha para conferir o valor original, os juros e o total atualizado no rodapé. Para limitar a consulta por vencimento, marque a caixa de cada data que deseja usar e clique em **Buscar**.
+
+![Consulta geral com a NF-1001 vencida e a FAT-502 a vencer](docs/imagens/abertos.png)
+
+### 2. Planejar pagamentos
+
+Selecione **A pagar** e **A vencer** e clique em **Buscar**. A fatura FAT-502 vence em 28/12/2026. Como ainda está no prazo, o total permanece em R$ 850,50.
+
+![Filtro de contas a pagar com a fatura do fornecedor e juros de R$ 0,00](docs/imagens/pagar.png)
+
+### 3. Conferir recebimentos em atraso
+
+Combine **A receber** e **Vencido**. Na NF-1001, cinco dias de atraso a 0,33% de juros simples por dia acrescentam R$ 24,75 aos R$ 1.500,00 originais. O total atualizado é **R$ 1.524,75**.
+
+![Conta a receber vencida com juros e total atualizado no rodapé](docs/imagens/receber.png)
+
+### 4. Preparar um boleto
+
+Com um título a receber em aberto, clique em **Preparar boleto**. O ACBrValidador verifica um CNPJ fixo de teste. O aviso de CNPJ inválido permite continuar após clicar em **OK**.
+
+![Aviso do ACBrValidador sobre o CNPJ de teste](docs/imagens/boleto.png)
+
+O ACBrBoleto carrega o título em memória pelo **valor original** de R$ 1.500,00. Essa etapa ainda não emite nem registra o boleto no banco.
+
+![Confirmação do carregamento da NF-1001 no ACBrBoleto pelo valor original](docs/imagens/titulo.png)
+
+### 5. Confirmar ou cancelar a baixa
+
+Clique em **Baixar título** e confira o documento, a pessoa e o total. Escolha **No** para cancelar ou **Yes** para gravar a data atual, os juros, o valor pago e a situação em uma única transação. Se a atualização falhar, a aplicação desfaz a transação.
+
+![Confirmação da baixa da NF-1001 por R$ 1.524,75](docs/imagens/baixa.png)
+
+### 6. Consultar um título baixado
+
+Na linha com situação **Baixado**, o rodapé mostra o **Valor pago** registrado. Os botões de baixa e de preparo de boleto ficam desabilitados. Para localizar apenas títulos liquidados, escolha **Baixado** no filtro de situação e clique em **Buscar**.
+
+![Exemplo de título baixado com o valor pago e as ações desabilitadas](docs/imagens/consulta.png)
 
 ## Como executar no Windows
 
@@ -27,7 +65,3 @@ Se a baixa ocorrer no dia da criação dos dados, confira estes resultados esper
 |---|---|---:|---:|---:|
 | NF-1001 | Receber, 5 dias de atraso | R$ 1.500,00 | R$ 24,75 | R$ 1.524,75 |
 | FAT-502 | Pagar, a vencer | R$ 850,50 | R$ 0,00 | R$ 850,50 |
-
-## Limites da primeira versão
-
-A opção **Preparar boleto** está disponível apenas para títulos a receber em aberto. O ACBrValidador verifica um CNPJ fixo de teste. O ACBrBoleto monta o título em memória com os dados do lançamento selecionado. A aplicação ainda não emite nem registra boletos no banco.
