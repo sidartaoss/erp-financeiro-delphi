@@ -19,3 +19,5 @@ __recovery/
 *.pfx
 *.pem
 *.key
+# Relatórios de compilação do Delphi
+*.err

@@ -1,20 +1,106 @@
 object frmGestaoTitulos: TfrmGestaoTitulos
+  Left = 0
+  Top = 0
   BorderStyle = bsDialog
   Caption = 'Gest'#227'o de Contas a Pagar e a Receber'
   ClientHeight = 480
   ClientWidth = 960
-  Color = $00FAF8F6
-  Font.Color = $0047311B
+  Color = 16447734
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = 4665627
   Font.Height = -13
   Font.Name = 'Segoe UI'
+  Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
+  TextHeight = 17
   object lblOperacao: TLabel
     Left = 20
     Top = 12
-    Width = 200
-    Height = 20
+    Width = 58
+    Height = 17
     Caption = 'Opera'#231#227'o'
+  end
+  object lblSituacao: TLabel
+    Left = 205
+    Top = 12
+    Width = 49
+    Height = 17
+    Caption = 'Situa'#231#227'o'
+  end
+  object lblInicio: TLabel
+    Left = 390
+    Top = 12
+    Width = 86
+    Height = 17
+    Caption = 'Vencimento de'
+  end
+  object lblFim: TLabel
+    Left = 580
+    Top = 12
+    Width = 89
+    Height = 17
+    Caption = 'Vencimento at'#233
+  end
+  object lblOriginal: TLabel
+    Left = 22
+    Top = 356
+    Width = 78
+    Height = 17
+    Caption = 'Valor original'
+  end
+  object valorOriginal: TLabel
+    Left = 22
+    Top = 377
+    Width = 8
+    Height = 25
+    Caption = '-'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = 4665627
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblJuros: TLabel
+    Left = 325
+    Top = 356
+    Width = 31
+    Height = 17
+    Caption = 'Juros'
+  end
+  object valorJuros: TLabel
+    Left = 325
+    Top = 377
+    Width = 8
+    Height = 25
+    Caption = '-'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = 4665627
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblTotal: TLabel
+    Left = 628
+    Top = 356
+    Width = 92
+    Height = 17
+    Caption = 'Total atualizado'
+  end
+  object valorTotal: TLabel
+    Left = 628
+    Top = 377
+    Width = 8
+    Height = 25
+    Caption = '-'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = 4665627
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
   end
   object cbOperacao: TComboBox
     Left = 20
@@ -27,13 +113,6 @@ object frmGestaoTitulos: TfrmGestaoTitulos
       'Todas'
       'A pagar'
       'A receber')
-  end
-  object lblSituacao: TLabel
-    Left = 205
-    Top = 12
-    Width = 200
-    Height = 20
-    Caption = 'Situa'#231#227'o'
   end
   object cbSituacao: TComboBox
     Left = 205
@@ -51,36 +130,26 @@ object frmGestaoTitulos: TfrmGestaoTitulos
       'Baixado'
       'Cancelado')
   end
-  object lblInicio: TLabel
-    Left = 390
-    Top = 12
-    Width = 200
-    Height = 20
-    Caption = 'Vencimento de'
-  end
   object dtInicio: TDateTimePicker
     Left = 390
     Top = 34
     Width = 173
     Height = 25
+    Date = 46374.000000000000000000
     Format = 'dd/MM/yyyy'
+    Time = 0.835671400462160800
     ShowCheckbox = True
     Checked = False
     TabOrder = 2
-  end
-  object lblFim: TLabel
-    Left = 580
-    Top = 12
-    Width = 200
-    Height = 20
-    Caption = 'Vencimento at'#233
   end
   object dtFim: TDateTimePicker
     Left = 580
     Top = 34
     Width = 173
     Height = 25
+    Date = 46374.000000000000000000
     Format = 'dd/MM/yyyy'
+    Time = 0.835671435183030600
     ShowCheckbox = True
     Checked = False
     TabOrder = 3
@@ -100,99 +169,59 @@ object frmGestaoTitulos: TfrmGestaoTitulos
     Width = 920
     Height = 264
     DataSource = dsLancamentos
-    ReadOnly = True
     Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgTitleClick]
+    ReadOnly = True
     TabOrder = 5
-    TitleFont.Name = 'Segoe UI'
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = 4665627
     TitleFont.Height = -13
-    TitleFont.Style = [fsBold]
+    TitleFont.Name = 'Segoe UI'
+    TitleFont.Style = []
     OnDrawColumnCell = gridTitulosDrawColumnCell
     Columns = <
       item
+        Expanded = False
         FieldName = 'NUMERO_DOCUMENTO'
         Title.Caption = 'Documento'
         Width = 110
+        Visible = True
       end
       item
+        Expanded = False
         FieldName = 'TIPO'
         Title.Caption = 'Opera'#231#227'o'
         Width = 95
+        Visible = True
       end
       item
+        Expanded = False
         FieldName = 'PESSOA'
         Title.Caption = 'Cliente / Fornecedor'
         Width = 310
+        Visible = True
       end
       item
+        Expanded = False
         FieldName = 'DATA_VENCIMENTO'
         Title.Caption = 'Vencimento'
         Width = 110
+        Visible = True
       end
       item
+        Alignment = taRightJustify
+        Expanded = False
         FieldName = 'VALOR_ORIGINAL'
         Title.Caption = 'Valor (R$)'
         Width = 126
-        Alignment = taRightJustify
+        Visible = True
       end
       item
+        Expanded = False
         FieldName = 'STATUS'
         Title.Caption = 'Situa'#231#227'o'
         Width = 125
+        Visible = True
       end>
-  end
-  object lblOriginal: TLabel
-    Left = 22
-    Top = 356
-    Width = 200
-    Height = 20
-    Caption = 'Valor original'
-  end
-  object valorOriginal: TLabel
-    Left = 22
-    Top = 377
-    Width = 200
-    Height = 20
-    Caption = '-'
-    Font.Name = 'Segoe UI'
-    Font.Height = -19
-    Font.Style = [fsBold]
-    ParentFont = False
-  end
-  object lblJuros: TLabel
-    Left = 325
-    Top = 356
-    Width = 200
-    Height = 20
-    Caption = 'Juros'
-  end
-  object valorJuros: TLabel
-    Left = 325
-    Top = 377
-    Width = 200
-    Height = 20
-    Caption = '-'
-    Font.Name = 'Segoe UI'
-    Font.Height = -19
-    Font.Style = [fsBold]
-    ParentFont = False
-  end
-  object lblTotal: TLabel
-    Left = 628
-    Top = 356
-    Width = 200
-    Height = 20
-    Caption = 'Total atualizado'
-  end
-  object valorTotal: TLabel
-    Left = 628
-    Top = 377
-    Width = 200
-    Height = 20
-    Caption = '-'
-    Font.Name = 'Segoe UI'
-    Font.Height = -19
-    Font.Style = [fsBold]
-    ParentFont = False
   end
   object btnBaixar: TButton
     Left = 20
@@ -217,10 +246,10 @@ object frmGestaoTitulos: TfrmGestaoTitulos
     Top = 428
     Width = 128
     Height = 32
-    Caption = '&Fechar'
-    TabOrder = 8
     Cancel = True
+    Caption = '&Fechar'
     ModalResult = 2
+    TabOrder = 8
   end
   object qryLancamentos: TFDQuery
     Connection = DataModule2.FDConnection1
