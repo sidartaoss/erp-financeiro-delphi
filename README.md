@@ -1,6 +1,22 @@
-# ERP Financeiro em Delphi
+# ERP Gestão Empresarial em Delphi
 
-Aplicação desktop para consultar contas a pagar e a receber e registrar a baixa de títulos. Desenvolvida em Delphi 13 com VCL, FireDAC, Firebird e ACBr.
+Aplicação desktop em Delphi 13 com VCL, FireDAC, Firebird e ACBr. O módulo financeiro permite consultar e baixar títulos. Cadastros, Comercial e Fiscal estão em planejamento.
+
+## Menu principal
+
+![Menu principal com os atalhos financeiros e a indicação de conexão ao Firebird](docs/imagens/menu-principal.png)
+
+Use os botões ou o menu **Financeiro** para abrir a gestão de títulos. Cada atalho define os filtros iniciais. Para retornar ao menu, clique em **Fechar** ou pressione **Esc**.
+
+| Atalho | Ação | Títulos exibidos |
+|---|---|---|
+| F2 | Gestão de títulos | Todos |
+| F3 | Contas a pagar | Pagamentos |
+| F4 | Contas a receber | Recebimentos |
+| F5 | Baixa de títulos | Pagamentos e recebimentos em aberto |
+| F6 | Preparar boleto | Recebimentos em aberto |
+
+F5 e F6 apenas selecionam os títulos disponíveis. Escolha o documento e use o botão correspondente na janela de gestão para executar a operação.
 
 ## Gestão de contas a pagar e a receber
 

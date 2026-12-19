@@ -1,0 +1,117 @@
+unit uMenuPrincipal;
+
+interface
+
+uses
+  System.Classes, System.Actions, Vcl.ActnList, Vcl.Forms, Vcl.Controls,
+  Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.Menus;
+
+type
+  TfrmMenuPrincipal = class(TForm)
+    pnlTopo: TPanel;
+    lblNome: TLabel;
+    lblSub: TLabel;
+    lblEmpresa: TLabel;
+    pnlFinanceiro: TPanel;
+    lblFin: TLabel;
+    btnTitulos: TButton;
+    btnPagar: TButton;
+    btnReceber: TButton;
+    btnBaixa: TButton;
+    btnBoleto: TButton;
+    pnlCadastros: TPanel;
+    lblCadastros: TLabel;
+    lblCadastrosStatus: TLabel;
+    lblCadastros0: TLabel;
+    lblCadastros1: TLabel;
+    lblCadastros2: TLabel;
+    lblCadastros3: TLabel;
+    lblCadastros4: TLabel;
+    pnlFiscal: TPanel;
+    lblFiscal: TLabel;
+    lblFiscalStatus: TLabel;
+    lblFiscal0: TLabel;
+    lblFiscal1: TLabel;
+    lblFiscal2: TLabel;
+    lblFiscal3: TLabel;
+    lblFiscal4: TLabel;
+    lblConexao: TLabel;
+    lblVersao: TLabel;
+    btnSair: TButton;
+    acoes: TActionList;
+    actTitulos: TAction;
+    actPagar: TAction;
+    actReceber: TAction;
+    actBaixa: TAction;
+    actBoleto: TAction;
+    menu: TMainMenu;
+    miCadastros: TMenuItem;
+    miCadastros0: TMenuItem;
+    miCadastros1: TMenuItem;
+    miCadastros2: TMenuItem;
+    miCadastros3: TMenuItem;
+    miCadastros4: TMenuItem;
+    miComercial: TMenuItem;
+    miComercial0: TMenuItem;
+    miFinanceiro: TMenuItem;
+    miTitulos: TMenuItem;
+    miPagar: TMenuItem;
+    miReceber: TMenuItem;
+    miBaixa: TMenuItem;
+    miBoleto: TMenuItem;
+    miFiscal: TMenuItem;
+    miFiscal0: TMenuItem;
+    miFiscal1: TMenuItem;
+    miFiscal2: TMenuItem;
+    miFiscal3: TMenuItem;
+    miFiscal4: TMenuItem;
+    miSistema: TMenuItem;
+    miSair: TMenuItem;
+    procedure FormActivate(Sender: TObject);
+    procedure AbrirFinanceiro(Sender: TObject);
+    procedure SairClick(Sender: TObject);
+  end;
+
+var
+  frmMenuPrincipal: TfrmMenuPrincipal;
+
+implementation
+
+uses uDMConexao, uFrmPrincipal;
+
+{$R *.dfm}
+
+procedure TfrmMenuPrincipal.FormActivate(Sender: TObject);
+begin
+  if DataModule2.FDConnection1.Connected then
+    lblConexao.Caption := 'Firebird conectado'
+  else
+    lblConexao.Caption := 'Firebird desconectado';
+end;
+
+procedure TfrmMenuPrincipal.AbrirFinanceiro(Sender: TObject);
+var
+  Tela: TfrmGestaoTitulos;
+begin
+  Tela := TfrmGestaoTitulos.Create(Self);
+  try
+    if Sender = actPagar then
+      Tela.cbOperacao.ItemIndex := 1
+    else if (Sender = actReceber) or (Sender = actBoleto) then
+      Tela.cbOperacao.ItemIndex := 2;
+
+    if (Sender = actBaixa) or (Sender = actBoleto) then
+      Tela.cbSituacao.ItemIndex := 1;
+
+    Tela.ShowModal;
+  finally
+    Tela.Free;
+  end;
+end;
+
+procedure TfrmMenuPrincipal.SairClick(Sender: TObject);
+begin
+  Close;
+end;
+
+end.
