@@ -324,7 +324,7 @@ object frmMenuPrincipal: TfrmMenuPrincipal
     Top = 454
     Width = 160
     Height = 24
-    Caption = 'v1.1.0-dev'
+    Caption = 'v1.1.0'
     ParentFont = False
     Font.Name = 'Segoe UI'
     Font.Height = -14
