@@ -4,6 +4,7 @@ uses
   System.SysUtils,
   System.IniFiles,
   Vcl.Forms,
+  uMenuPrincipal in 'uMenuPrincipal.pas' {frmMenuPrincipal},
   uFrmPrincipal in 'uFrmPrincipal.pas' {frmGestaoTitulos},
   uDMConexao in 'uDMConexao.pas' {DataModule2: TDataModule};
 
@@ -42,10 +43,7 @@ begin
   Application.MainFormOnTaskbar := True;
   Application.CreateForm(TDataModule2, DataModule2);
   ConectarFirebird;
-  frmGestaoTitulos := TfrmGestaoTitulos.Create(nil);
-  try
-    frmGestaoTitulos.ShowModal;
-  finally
-    frmGestaoTitulos.Free;
-  end;
+  Application.Title := 'ERP Empresarial';
+  Application.CreateForm(TfrmMenuPrincipal, frmMenuPrincipal);
+  Application.Run;
 end.

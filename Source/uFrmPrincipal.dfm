@@ -13,6 +13,7 @@ object frmGestaoTitulos: TfrmGestaoTitulos
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
+  OnShow = FormShow
   TextHeight = 17
   object lblOperacao: TLabel
     Left = 20

@@ -125,6 +125,9 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="uMenuPrincipal.pas">
+            <Form>frmMenuPrincipal</Form>
+        </DCCReference>
         <DCCReference Include="uFrmPrincipal.pas">
             <Form>frmGestaoTitulos</Form>
             <FormType>dfm</FormType>

@@ -36,6 +36,7 @@ type
     ACBrValidador1: TACBrValidador;
     ACBrBoleto1: TACBrBoleto;
     procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
     procedure dsLancamentosDataChange(Sender: TObject; Field: TField);
     procedure gridTitulosDrawColumnCell(Sender: TObject; const Rect: TRect;
@@ -71,7 +72,12 @@ begin
   dtInicio.Checked := False;
   dtFim.Checked := False;
   FSqlBase := qryLancamentos.SQL.Text;
-  btnBuscarClick(nil);
+end;
+
+procedure TfrmGestaoTitulos.FormShow(Sender: TObject);
+begin
+  if not qryLancamentos.Active then
+    btnBuscarClick(nil);
 end;
 
 procedure TfrmGestaoTitulos.btnBuscarClick(Sender: TObject);
